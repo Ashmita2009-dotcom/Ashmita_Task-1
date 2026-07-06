@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.venv/
+venv/
+venv311/
+.env
+.venv
+
+# Logs and local data
+logs/
+aurora_assistant.db
+*.sqlite3
+.pytest_cache/
+
+# OS-specific
+.DS_Store
+Thumbs.db

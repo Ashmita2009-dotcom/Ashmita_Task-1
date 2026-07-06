@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora AI — Voice Assistant</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+    <div class="aurora-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- Main Widget Container -->
+    <main class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-dot"></span>
+                <h1>Aurora AI</h1>
+            </div>
+            <nav class="header-actions">
+                <button id="btn-commands" title="Custom Commands">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
+                </button>
+                <button id="btn-reminders" title="Active Reminders">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/><path d="m9 16 2 2 4-4"/></svg>
+                </button>
+                <button id="btn-logs" title="System Logs">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><polyline points="13 2 13 9 20 9"/></svg>
+                </button>
+                <button id="btn-settings" title="Configuration">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.1a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- Status & Visualizer -->
+        <section class="visualizer-section">
+            <div class="visualizer-container">
+                <!-- Glowing Outer Rings -->
+                <div class="ring ring-outer"></div>
+                <div class="ring ring-mid"></div>
+                
+                <!-- Mic Button -->
+                <button id="mic-trigger" class="mic-btn status-idle" title="Click to trigger voice input">
+                    <!-- Listening Waveform (SVG Wave Lines) -->
+                    <div class="waveform-container">
+                        <span class="wave-bar bar-1"></span>
+                        <span class="wave-bar bar-2"></span>
+                        <span class="wave-bar bar-3"></span>
+                        <span class="wave-bar bar-4"></span>
+                        <span class="wave-bar bar-5"></span>
+                    </div>
+                    <!-- Icon Mic -->
+                    <svg id="mic-icon" class="mic-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+                </button>
+            </div>
+            
+            <div class="status-indicator">
+                <span id="status-glow" class="status-dot-idle"></span>
+                <span id="status-text">Ready</span>
+            </div>
+        </section>
+
+        <!-- Chat Conversation (Scrolling logs) -->
+        <section class="chat-section">
+            <div id="chat-thread" class="chat-thread">
+                <div class="message assistant-message">
+                    <div class="msg-content">Hello! I am Aurora. Wake me up by saying <strong>"Hey Aurora"</strong> or click my microphone. How can I help you today?</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Text Input Fallback -->
+        <footer class="input-section">
+            <form id="text-input-form" class="text-form">
+                <input type="text" id="text-input" placeholder="Ask Aurora anything..." autocomplete="off">
+                <button type="submit" id="btn-send">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon"><line x1="22" x2="11" y1="2" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                </button>
+            </form>
+        </footer>
+
+    </main>
+
+    <!-- FLOATING GLASS MODALS -->
+
+    <!-- Custom Commands Modal -->
+    <div id="modal-commands" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>Custom Commands</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="command-form" class="editor-form">
+                    <div class="form-row">
+                        <input type="text" id="cmd-phrase" placeholder="When I say... (e.g. Movie Time)" required>
+                    </div>
+                    <div class="form-row split">
+                        <select id="cmd-type" required>
+                            <option value="open_url">Open Website URL</option>
+                            <option value="play_music">Play Music URL</option>
+                            <option value="system_volume">Set Volume (%)</option>
+                        </select>
+                        <input type="text" id="cmd-value" placeholder="Action Value (e.g. https://netflix.com)" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Add Command</button>
+                </form>
+                <div class="list-container">
+                    <h3>Your Custom Commands</h3>
+                    <ul id="commands-list" class="item-list">
+                        <!-- Loaded dynamically -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Active Reminders Modal -->
+    <div id="modal-reminders" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>Active Reminders</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <ul id="reminders-list" class="item-list">
+                    <!-- Loaded dynamically -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- System Logs Modal -->
+    <div id="modal-logs" class="modal">
+        <div class="modal-content glass-panel log-modal-content">
+            <div class="modal-header">
+                <h2>System Logs</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="log-viewer" id="log-viewer">
+                    <!-- Logs loaded dynamically -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="modal-settings" class="modal">
+        <div class="modal-content glass-panel">
+            <div class="modal-header">
+                <h2>Settings</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="settings-form" class="editor-form">
+                    <h3>Voice Engine</h3>
+                    <div class="form-row split">
+                        <div>
+                            <label for="set-voice">Voice Engine Accent</label>
+                            <select id="set-voice">
+                                <option value="">Default OS Accent</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="set-location">Default Weather Location</label>
+                            <input type="text" id="set-location" placeholder="e.g. New York">
+                        </div>
+                    </div>
+                    <div class="form-row split">
+                        <div>
+                            <label for="set-speed">Speech Rate (Speed)</label>
+                            <input type="range" id="set-speed" min="100" max="250" value="175">
+                            <span id="speed-val" class="slider-val">175 wpm</span>
+                        </div>
+                        <div>
+                            <label for="set-volume">Speech Volume</label>
+                            <input type="range" id="set-volume" min="0" max="1" step="0.1" value="1.0">
+                            <span id="volume-val" class="slider-val">100%</span>
+                        </div>
+                    </div>
+
+                    <h3>API Integrations</h3>
+                    <div class="form-row">
+                        <label for="set-weather-key">OpenWeatherMap API Key</label>
+                        <input type="password" id="set-weather-key" placeholder="Enter key for real-time weather">
+                    </div>
+
+                    <h3>SMTP Email Server</h3>
+                    <div class="form-row split">
+                        <div>
+                            <label for="set-smtp-server">SMTP Server</label>
+                            <input type="text" id="set-smtp-server" placeholder="smtp.gmail.com">
+                        </div>
+                        <div>
+                            <label for="set-smtp-port">SMTP Port</label>
+                            <input type="number" id="set-smtp-port" placeholder="587">
+                        </div>
+                    </div>
+                    <div class="form-row split">
+                        <div>
+                            <label for="set-smtp-email">Sender Email</label>
+                            <input type="email" id="set-smtp-email" placeholder="example@gmail.com">
+                        </div>
+                        <div>
+                            <label for="set-smtp-pass">App Password</label>
+                            <input type="password" id="set-smtp-pass" placeholder="OAuth or app-specific password">
+                        </div>
+                    </div>
+
+                    <h3>AI Fallback (LLM Mode)</h3>
+                    <div class="form-row split">
+                        <div>
+                            <label for="set-ai-provider">AI Provider</label>
+                            <select id="set-ai-provider">
+                                <option value="none">None (Offline Knowledge & Wiki)</option>
+                                <option value="gemini">Google Gemini API (Free Tier)</option>
+                                <option value="ollama">Ollama (Local LLM)</option>
+                                <option value="openai">OpenAI (GPT API)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="set-ai-model">Model Name</label>
+                            <input type="text" id="set-ai-model" placeholder="e.g. llama3 or gpt-3.5-turbo">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <label for="set-ai-url">Base API URL</label>
+                        <input type="text" id="set-ai-url" placeholder="e.g. http://localhost:11434/v1">
+                    </div>
+                    <div class="form-row">
+                        <label for="set-ai-key">AI API Key</label>
+                        <input type="password" id="set-ai-key" placeholder="Only required for OpenAI/OpenRouter">
+                    </div>
+
+                    <button type="submit" class="btn-primary">Save Settings</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alarm Alert Panel (Fires on Reminders) -->
+    <div id="alarm-overlay" class="alarm-overlay">
+        <div class="alarm-card glass-panel">
+            <div class="alarm-icon-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="alarm-icon"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .738-1.674l-2.738-3.076A7.037 7.037 0 0 1 16 7.5c0-2.836-2.14-5.207-4.96-5.467A5.02 5.02 0 0 0 6.04 7.5c0 1.78-.622 3.49-1.738 4.75L3.262 15.326z"/></svg>
+            </div>
+            <h2>Reminder!</h2>
+            <p id="alarm-text">This is your reminder text</p>
+            <button id="btn-alarm-dismiss" class="btn-primary">Dismiss</button>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
